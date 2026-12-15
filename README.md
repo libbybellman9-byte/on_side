@@ -4,4 +4,4 @@ Onside is an app for Gen Z women. It teaches football, gives them a safe communi
 
 **Try the app:** https://libbybellman9-byte.github.io/on_side/
 
-You can also download `index.html` and open it in a browser.
+The app opens inside a phone mock-up with quick actions next to it. To open just the app, use `app.html`.
