@@ -385,7 +385,70 @@ Jess: I’m joining next time!`),children:[`Comments `,i+2]}),(0,x.jsx)(`button`
     }
   }
   new MutationObserver(tick).observe(document.documentElement,{childList:true,subtree:true});
-  setTimeout(function(){ if(!get(KEY)) cookieBanner(false) },900);
+  setTimeout(function(){ if(!get(KEY)) cookieBanner(false) },2600);
+})();
+</script>
+
+<style>
+.os-splash{position:fixed;inset:0;z-index:9999;background:#2342C8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;transition:opacity .45s ease,transform .45s ease}
+.os-splash.out{opacity:0;transform:scale(1.04);pointer-events:none}
+.os-splash img{width:104px;height:104px;border-radius:24px;box-shadow:0 18px 40px rgba(0,0,0,.25);animation:osBadge .7s cubic-bezier(.2,1.4,.4,1) both}
+.os-splash b{font:italic 900 38px/1 Archivo,Inter,system-ui,sans-serif;font-stretch:125%;letter-spacing:-.01em;animation:osRise .5s .25s ease both}
+.os-splash small{font:600 14px Inter,system-ui,sans-serif;opacity:.85;animation:osRise .5s .4s ease both}
+.os-splash .bar{position:absolute;bottom:calc(60px + env(safe-area-inset-bottom,0px));width:120px;height:4px;background:rgba(255,255,255,.25);overflow:hidden}
+.os-splash .bar i{display:block;height:100%;width:0;background:#FF7AB6;animation:osLoad 1.5s .2s ease forwards}
+@keyframes osBadge{from{transform:scale(.3) rotate(-25deg);opacity:0}}
+@keyframes osRise{from{transform:translateY(14px);opacity:0}}
+@keyframes osLoad{to{width:100%}}
+.page{animation:osIn .28s ease}
+@keyframes osIn{from{opacity:0;transform:translateY(8px)}}
+button{transition:transform .12s ease}
+button:active{transform:scale(.97)}
+.bottom-nav button:active{transform:scale(.9)}
+.live-status i{animation:osPulse 1.4s ease-in-out infinite}
+@keyframes osPulse{50%{opacity:.35;transform:scale(.7)}}
+.icon-button[aria-label="Notifications"]{position:relative}
+.os-has-unread .icon-button[aria-label="Notifications"]:after{content:"3";position:absolute;top:-8px;right:-10px;min-width:12px;height:16px;padding:0 2px;border-radius:9px;text-align:center;background:#E5263A;color:#fff;font:700 10px/16px Inter,system-ui,sans-serif;border:2px solid #fff;box-sizing:content-box}
+.os-chat-unread .bottom-nav button:nth-child(4) span{position:relative}
+.os-chat-unread .bottom-nav button:nth-child(4) span:after{content:"2";position:absolute;top:-4px;right:-8px;min-width:15px;height:15px;border-radius:8px;background:#E5263A;color:#fff;font:700 9.5px/15px Inter,system-ui,sans-serif;text-align:center}
+.os-sheet-dim{position:fixed;inset:0;z-index:9050;background:rgba(17,21,34,.4);animation:osFade .2s ease}
+.os-sheet{position:fixed;left:0;right:0;bottom:0;max-height:80%;overflow:auto;z-index:9060;background:#F4F5F9;padding:10px 16px calc(24px + env(safe-area-inset-bottom,0px));font-family:Inter,system-ui,sans-serif;color:#111522;animation:osUp .3s ease}
+.os-sheet .grab{width:40px;height:5px;border-radius:3px;background:#C9CCD8;margin:0 auto 14px}
+.os-sheet h3{margin:0 0 12px;font:800 20px Inter,system-ui,sans-serif;display:flex;justify-content:space-between;align-items:center}
+.os-sheet h3 button{font:600 13px Inter,system-ui,sans-serif;color:#2342C8;background:none;border:0;cursor:pointer}
+.os-note{display:flex;gap:12px;background:#fff;padding:12px;margin-bottom:8px;border-left:3px solid #2342C8;cursor:pointer}
+.os-note.read{border-left-color:transparent}
+.os-note .ic{width:36px;height:36px;flex:none;display:grid;place-items:center;background:#E8ECFB;font-size:18px}
+.os-note b{display:block;font-size:14px}.os-note p{margin:2px 0 0;font-size:13px;color:#4a5068;line-height:1.35}.os-note small{color:#8a8fa3;font-size:11.5px;font-family:Inter,system-ui,sans-serif!important}
+</style>
+<div class="os-splash" id="osSplash" aria-hidden="true"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48ZGVmcz48Y2xpcFBhdGggaWQ9InAxMjAiPjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiByeD0iMzAuMCIvPjwvY2xpcFBhdGg+PC9kZWZzPjxnIGNsaXAtcGF0aD0idXJsKCNwMTIwKSI+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIGZpbGw9IiMyMzQyQzgiLz48cmVjdCB4PSIwIiB5PSIwLjAiIHdpZHRoPSIxMjAiIGhlaWdodD0iMjAuMCIgZmlsbD0iIzIzNDJDOCIvPjxyZWN0IHg9IjAiIHk9IjQwLjAiIHdpZHRoPSIxMjAiIGhlaWdodD0iMjAuMCIgZmlsbD0iIzIzNDJDOCIvPjxyZWN0IHg9IjAiIHk9IjgwLjAiIHdpZHRoPSIxMjAiIGhlaWdodD0iMjAuMCIgZmlsbD0iIzIzNDJDOCIvPjwvZz48ZGVmcz48Y2xpcFBhdGggaWQ9InBiMTIwIj48Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSIzOCIvPjwvY2xpcFBhdGg+PC9kZWZzPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjM4IiBmaWxsPSIjRjRGNUY5Ii8+PGcgY2xpcC1wYXRoPSJ1cmwoI3BiMTIwKSI+PHBvbHlnb24gcG9pbnRzPSI2MC4wMCw0Ny40NiA3MS45Myw1Ni4xMiA2Ny4zNyw3MC4xNSA1Mi42Myw3MC4xNSA0OC4wNyw1Ni4xMiIgZmlsbD0iIzFBMUExQSIvPjxsaW5lIHgxPSI2MC4wIiB5MT0iNDcuNSIgeDI9IjYwLjAiIHkyPSIzNi40IiBzdHJva2U9IiMxQTFBMUEiIHN0cm9rZS13aWR0aD0iMi4zIi8+PHBvbHlnb24gcG9pbnRzPSI2MC4wMCwzNS4zMCA0OS4xNiwyNy40MiA1My4zMCwxNC42OCA2Ni43MCwxNC42OCA3MC44NCwyNy40MiIgZmlsbD0iIzFBMUExQSIvPjxsaW5lIHgxPSI2MC4wIiB5MT0iMzYuNCIgeDI9Ijc3LjkiIHkyPSIzNS40IiBzdHJva2U9IiMxQTFBMUEiIHN0cm9rZS13aWR0aD0iMi4zIi8+PGxpbmUgeDE9Ijc3LjkiIHkxPSIzNS40IiB4Mj0iODQuNiIgeTI9IjI2LjIiIHN0cm9rZT0iIzFBMUExQSIgc3Ryb2tlLXdpZHRoPSIyLjMiLz48bGluZSB4MT0iNzcuOSIgeTE9IjM1LjQiIHgyPSI4Mi40IiB5Mj0iNTIuNyIgc3Ryb2tlPSIjMUExQTFBIiBzdHJva2Utd2lkdGg9IjIuMyIvPjxsaW5lIHgxPSI3MS45IiB5MT0iNTYuMSIgeDI9IjgyLjQiIHkyPSI1Mi43IiBzdHJva2U9IiMxQTFBMUEiIHN0cm9rZS13aWR0aD0iMi4zIi8+PHBvbHlnb24gcG9pbnRzPSI4My40OSw1Mi4zNyA4Ny42MywzOS42MiAxMDEuMDMsMzkuNjIgMTA1LjE4LDUyLjM3IDk0LjMzLDYwLjI0IiBmaWxsPSIjMUExQTFBIi8+PGxpbmUgeDE9IjgyLjQiIHkxPSI1Mi43IiB4Mj0iODguOSIgeTI9IjY5LjQiIHN0cm9rZT0iIzFBMUExQSIgc3Ryb2tlLXdpZHRoPSIyLjMiLz48bGluZSB4MT0iODguOSIgeTE9IjY5LjQiIHgyPSI5OS44IiB5Mj0iNzIuOSIgc3Ryb2tlPSIjMUExQTFBIiBzdHJva2Utd2lkdGg9IjIuMyIvPjxsaW5lIHgxPSI4OC45IiB5MT0iNjkuNCIgeDI9IjczLjgiIHkyPSI3OS4xIiBzdHJva2U9IiMxQTFBMUEiIHN0cm9rZS13aWR0aD0iMi4zIi8+PGxpbmUgeDE9IjY3LjQiIHkxPSI3MC4xIiB4Mj0iNzMuOCIgeTI9Ijc5LjEiIHN0cm9rZT0iIzFBMUExQSIgc3Ryb2tlLXdpZHRoPSIyLjMiLz48cG9seWdvbiBwb2ludHM9Ijc0LjUyLDc5Ljk4IDg3LjkyLDc5Ljk4IDkyLjA2LDkyLjczIDgxLjIyLDEwMC42MSA3MC4zOCw5Mi43MyIgZmlsbD0iIzFBMUExQSIvPjxsaW5lIHgxPSI3My44IiB5MT0iNzkuMSIgeDI9IjYwLjAiIHkyPSI5MC40IiBzdHJva2U9IiMxQTFBMUEiIHN0cm9rZS13aWR0aD0iMi4zIi8+PGxpbmUgeDE9IjYwLjAiIHkxPSI5MC40IiB4Mj0iNjAuMCIgeTI9IjEwMS44IiBzdHJva2U9IiMxQTFBMUEiIHN0cm9rZS13aWR0aD0iMi4zIi8+PGxpbmUgeDE9IjYwLjAiIHkxPSI5MC40IiB4Mj0iNDYuMiIgeTI9Ijc5LjEiIHN0cm9rZT0iIzFBMUExQSIgc3Ryb2tlLXdpZHRoPSIyLjMiLz48bGluZSB4MT0iNTIuNiIgeTE9IjcwLjEiIHgyPSI0Ni4yIiB5Mj0iNzkuMSIgc3Ryb2tlPSIjMUExQTFBIiBzdHJva2Utd2lkdGg9IjIuMyIvPjxwb2x5Z29uIHBvaW50cz0iNDUuNDgsNzkuOTggNDkuNjIsOTIuNzMgMzguNzgsMTAwLjYxIDI3Ljk0LDkyLjczIDMyLjA4LDc5Ljk4IiBmaWxsPSIjMUExQTFBIi8+PGxpbmUgeDE9IjQ2LjIiIHkxPSI3OS4xIiB4Mj0iMzEuMSIgeTI9IjY5LjQiIHN0cm9rZT0iIzFBMUExQSIgc3Ryb2tlLXdpZHRoPSIyLjMiLz48bGluZSB4MT0iMzEuMSIgeTE9IjY5LjQiIHgyPSIyMC4yIiB5Mj0iNzIuOSIgc3Ryb2tlPSIjMUExQTFBIiBzdHJva2Utd2lkdGg9IjIuMyIvPjxsaW5lIHgxPSIzMS4xIiB5MT0iNjkuNCIgeDI9IjM3LjYiIHkyPSI1Mi43IiBzdHJva2U9IiMxQTFBMUEiIHN0cm9rZS13aWR0aD0iMi4zIi8+PGxpbmUgeDE9IjQ4LjEiIHkxPSI1Ni4xIiB4Mj0iMzcuNiIgeTI9IjUyLjciIHN0cm9rZT0iIzFBMUExQSIgc3Ryb2tlLXdpZHRoPSIyLjMiLz48cG9seWdvbiBwb2ludHM9IjM2LjUxLDUyLjM3IDI1LjY3LDYwLjI0IDE0LjgyLDUyLjM3IDE4Ljk3LDM5LjYyIDMyLjM3LDM5LjYyIiBmaWxsPSIjMUExQTFBIi8+PGxpbmUgeDE9IjM3LjYiIHkxPSI1Mi43IiB4Mj0iNDIuMSIgeTI9IjM1LjQiIHN0cm9rZT0iIzFBMUExQSIgc3Ryb2tlLXdpZHRoPSIyLjMiLz48bGluZSB4MT0iNDIuMSIgeTE9IjM1LjQiIHgyPSIzNS40IiB5Mj0iMjYuMiIgc3Ryb2tlPSIjMUExQTFBIiBzdHJva2Utd2lkdGg9IjIuMyIvPjxsaW5lIHgxPSI0Mi4xIiB5MT0iMzUuNCIgeDI9IjYwLjAiIHkyPSIzNi40IiBzdHJva2U9IiMxQTFBMUEiIHN0cm9rZS13aWR0aD0iMi4zIi8+PC9nPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjM4IiBmaWxsPSJub25lIiBzdHJva2U9IiMxQTFBMUEiIHN0cm9rZS13aWR0aD0iMi43Ii8+PC9zdmc+"><b>ONSIDE</b><small>Learn the game. Find your people.</small><span class="bar"><i></i></span></div>
+<script>
+(function(){
+  var sp=document.getElementById('osSplash');
+  setTimeout(function(){sp.classList.add('out');setTimeout(function(){sp.remove()},500)},1900);
+  document.documentElement.classList.add('os-has-unread','os-chat-unread');
+  var NOTES=[
+    ['\u26bd','Watch party tomorrow','Manchester Derby, 14:00 in the Northern Quarter. Your ticket is in Events.','2m ago','EVENTS'],
+    ['\ud83d\udcac','New messages in Sunday Kickabout','Amira: \u201cAnyone up for 5-a-side at Hulme Park?\u201d','1h ago','COMMUNITY'],
+    ['\ud83d\udcda','New lesson: VAR, explained','Why goals get checked, in 3 minutes.','Yesterday','LEARN']];
+  function goTab(t){var b=[].slice.call(document.querySelectorAll('.bottom-nav button')).find(function(b){return b.innerText.trim().toUpperCase()===t}); if(b) b.click()}
+  function inbox(){
+    document.documentElement.classList.remove('os-has-unread');
+    var dim=document.createElement('div'); dim.className='os-sheet-dim';
+    var sh=document.createElement('div'); sh.className='os-sheet'; sh.setAttribute('role','dialog');
+    sh.innerHTML='<div class="grab"></div><h3>Notifications <button type="button">Done</button></h3>'+NOTES.map(function(n,i){return '<div class="os-note" data-i="'+i+'"><span class="ic">'+n[0]+'</span><span><b>'+n[1]+'</b><p>'+n[2]+'</p><small>'+n[3]+'</small></span></div>'}).join('');
+    function close(){dim.remove();sh.remove()}
+    dim.onclick=close; sh.querySelector('h3 button').onclick=close;
+    sh.addEventListener('click',function(e){var n=e.target.closest('.os-note'); if(n){n.classList.add('read'); close(); goTab(NOTES[+n.getAttribute('data-i')][4])}});
+    document.body.appendChild(dim); document.body.appendChild(sh);
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.icon-button[aria-label="Notifications"]');
+    if(b){e.preventDefault();e.stopPropagation();inbox();return}
+    var nav=e.target.closest&&e.target.closest('.bottom-nav button');
+    if(nav && /COMMUNITY/i.test(nav.innerText)) document.documentElement.classList.remove('os-chat-unread');
+  },true);
+  window.onsideInbox=inbox;
 })();
 </script>
 </body>
