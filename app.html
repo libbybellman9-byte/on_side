@@ -485,18 +485,21 @@ button:active{transform:scale(.97)}
   var scored=false;
   function goal(force){
     var c=document.querySelector('.match-live'); if(!c) return false;
-    if(scored&&!force) return true; scored=true;
-    var home=(c.querySelector('.match-club b')||{}).textContent||'Goal';
-    var st=c.querySelector('.match-middle strong'); var ls=c.querySelector('.live-status');
-    c.classList.remove('os-goal'); void c.offsetWidth; c.classList.add('os-goal');
-    var pop=document.createElement('div'); pop.className='os-goal-pop'; pop.innerHTML='<span>GOAL!<small></small></span>'; pop.querySelector('small').textContent=home.toUpperCase()+' SCORE';
-    c.appendChild(pop);
+    scored=true;
+    var home=((c.querySelector('.match-club b')||{}).textContent||'').trim();
+    var who={'Arsenal':'Russo','Chelsea':'Kerr','Manchester City':'Shaw','Manchester United':'Toone'}[home];
+    var st=c.querySelector('.match-middle strong'), ls=c.querySelector('.live-status'), mid=c.querySelector('.match-middle');
     var bump=!c.getAttribute('data-os-bumped'); c.setAttribute('data-os-bumped','1');
-    setTimeout(function(){ if(bump&&st){var m=st.textContent.match(/(\d+)\D+(\d+)/); if(m) st.textContent=(+m[1]+1)+'\u2013'+m[2]} if(bump&&ls&&ls.lastChild) ls.lastChild.nodeValue=' Live \u00b7 71\'' },500);
-    setTimeout(function(){pop.remove();c.classList.remove('os-goal')},2700);
+    if(bump&&st){var m=st.textContent.match(/(\d+)\D+(\d+)/); if(m) st.textContent=(+m[1]+1)+'\u2013'+m[2]}
+    if(bump&&ls){[].slice.call(ls.childNodes).forEach(function(n){if(n.nodeType===3) n.remove()}); ls.appendChild(document.createTextNode(' Live \u00b7 71\''))}
+    if(st){st.classList.add('os-score-new'); setTimeout(function(){st.classList.remove('os-score-new')},2500)}
+    var old=c.querySelector('.os-goal-tag'); if(old) old.remove();
+    var tag=document.createElement('span'); tag.className='os-goal-tag'; tag.textContent='\u26bd GOAL'+(who?' \u00b7 '+who+' 71\'':'');
+    if(mid) mid.appendChild(tag);
+    setTimeout(function(){tag.classList.add('out'); setTimeout(function(){tag.remove()},400)},6000);
     return true;
   }
-  window.onsideGoal=function(){ var c=document.querySelector('.match-live'); if(c){c.scrollIntoView({block:'center'}); setTimeout(function(){goal(true)},400)} };
+  window.onsideGoal=function(){ var c=document.querySelector('.match-live'); if(c){c.scrollIntoView({block:'center'}); setTimeout(function(){goal(true)},500)} };
   // quiz of the week
   var Q=[
     ['How many players does each team have on the pitch?',['9','10','11','12'],2,'Eleven each, including the goalkeeper.'],
@@ -531,7 +534,7 @@ button:active{transform:scale(.97)}
   }
   window.onsideQuiz=quiz;
   function tick(){
-    if(!scored && document.querySelector('.match-live') && !tick.t){ tick.t=setTimeout(function(){tick.t=null; var c=document.querySelector('.match-live'); if(c){var r=c.getBoundingClientRect(); if(r.top<innerHeight&&r.bottom>0) goal(false)}},2500) }
+
   }
   new MutationObserver(tick).observe(document.documentElement,{childList:true,subtree:true});
   addEventListener('scroll',tick,{passive:true});
@@ -629,6 +632,13 @@ main.welcome2 button.welcome2-secondary{background:rgba(255,255,255,.14)!importa
 /* Same blue logo everywhere, with a white edge so it stands out on blue and photos */
 .os-splash img{box-shadow:0 0 0 5px #fff,0 14px 34px rgba(0,0,0,.25)!important;border-radius:26px!important}
 .welcome2-logo img{border-radius:13px!important;box-shadow:0 0 0 3px #fff,0 6px 14px rgba(0,0,0,.3)!important;filter:none!important}
+</style>
+
+<style>
+.os-score-new{color:#2342C8!important;transition:color .3s}
+.os-goal-tag{display:inline-block;margin-top:4px;padding:2px 7px;background:#E5263A;color:#fff;font:700 10px/1.4 Inter,system-ui,sans-serif;letter-spacing:.03em;border-radius:3px;white-space:nowrap;animation:osTag .3s ease;transition:opacity .4s}
+.os-goal-tag.out{opacity:0}
+@keyframes osTag{from{opacity:0;transform:translateY(4px)}}
 </style>
 </body>
 </html>
