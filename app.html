@@ -531,17 +531,56 @@ button:active{transform:scale(.97)}
   }
   window.onsideQuiz=quiz;
   function tick(){
-    var row=document.querySelector('.learn-hero') && document.querySelector('.story-card') && document.querySelector('.story-card').parentElement;
-    if(row && !row.parentElement.querySelector('.os-quiz-card')){
-      var c=document.createElement('button'); c.className='os-quiz-card';
-      c.innerHTML='<span class="q">?</span><span><b>Quiz of the week</b><span>5 quick questions. Can you get 5/5?</span></span><em>Play</em>';
-      c.onclick=quiz; row.parentElement.insertBefore(c,row.nextSibling);
-    }
     if(!scored && document.querySelector('.match-live') && !tick.t){ tick.t=setTimeout(function(){tick.t=null; var c=document.querySelector('.match-live'); if(c){var r=c.getBoundingClientRect(); if(r.top<innerHeight&&r.bottom>0) goal(false)}},2500) }
   }
   new MutationObserver(tick).observe(document.documentElement,{childList:true,subtree:true});
   addEventListener('scroll',tick,{passive:true});
   addEventListener('keydown',function(e){ if(e.key==='Escape'){ [].forEach.call(document.querySelectorAll('.os-push,.os-sheet,.os-sheet-dim,.os-quiz'),function(n){n.remove()}) } });
+})();
+</script>
+
+<style>
+/* splash: logo on a white tile so it stands out */
+.os-splash img{background:#fff;padding:12px;border-radius:30px!important;width:96px!important;height:96px!important}
+/* Home: calmer, like a real app */
+.learn-hero{height:200px!important}
+.learn-hero img{object-position:center 70%!important}
+.learn-hero strong{font-size:22px!important;top:18px!important;left:18px!important;right:18px!important}
+.learn-hero span{height:40px!important;left:18px!important;right:auto!important;bottom:14px!important;padding:0 16px!important;font-size:11px!important}
+.story-card{background:#fff!important;flex:0 0 140px!important;height:168px!important;border:1px solid #E4E6EE!important;padding:0 0 10px!important}
+.story-card img{height:88px!important;border-radius:0!important;width:100%!important;margin:0!important}
+.story-card b{font-size:13.5px!important;padding:0 10px!important}.story-card u{padding:0 10px!important}
+.match-card{min-height:0!important;padding:10px 12px!important;grid-template-columns:minmax(0,1fr) 100px minmax(0,1fr)!important;box-shadow:none!important;border:1px solid #E4E6EE!important;margin-bottom:-4px}
+.match-card .match-club{flex-direction:row!important;gap:8px!important;align-items:center!important;justify-content:flex-start!important;text-align:left!important}
+.match-card .match-club.away{flex-direction:row-reverse!important;text-align:right!important}
+.match-card .match-club img{width:26px!important;height:26px!important;padding:0!important;border:0!important;box-shadow:none!important;background:none!important}
+.match-card .match-club b{font-size:13px!important;line-height:1.15!important}
+.match-card .match-middle strong{font-size:22px!important;line-height:1.1!important}
+.match-card .match-middle button{font-size:9px!important;padding:3px 6px!important;margin-top:2px!important;white-space:nowrap!important}
+/* Club pages: Premier League app style */
+.programme-cover{min-height:0!important;padding:22px 20px 20px!important;display:grid!important;grid-template-columns:72px 1fr;column-gap:16px;align-items:center!important;background:var(--club)!important}
+.programme-cover:before,.programme-cover:after,.programme-issue{display:none!important}
+.programme-cover img{position:static!important;width:72px!important;height:72px!important;grid-row:1/4;transform:none!important;margin:0!important;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+.programme-cover h1{font-size:30px!important;line-height:1!important;margin:0!important;text-shadow:none!important;color:#fff!important}
+.programme-cover strong{font:600 13px Inter,system-ui,sans-serif!important;background:none!important;color:rgba(255,255,255,.9)!important;padding:0!important;margin:4px 0 0!important;box-shadow:none!important;border:0!important;text-transform:none!important}
+.programme-cover p{margin:2px 0 0!important;font-size:11px!important;opacity:.8}
+.os-club-tabs{position:sticky;top:0;z-index:20;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;background:#fff;border-bottom:1px solid #E4E6EE;padding:0 12px}
+.os-club-tabs::-webkit-scrollbar{display:none}
+.os-club-tabs button{flex:none;border:0;background:none;padding:14px 10px 12px;font:600 14px Inter,system-ui,sans-serif;color:#6b6f80;border-bottom:3px solid transparent;cursor:pointer;transform:none!important}
+.os-club-tabs button.on{color:#111522;border-bottom-color:var(--club,#2342C8)}
+.club-profile .profile-section{scroll-margin-top:56px}
+</style>
+<script>
+(function(){
+  var TABS=[['Squad','.squad-section'],['History','.throwback-section'],['Need to know','.starter-pack'],['Kits','.kits-section'],['Watch','.profile-section:last-of-type']];
+  function build(){
+    var cover=document.querySelector('.club-profile .programme-cover'); if(!cover||cover.nextElementSibling&&cover.nextElementSibling.classList.contains('os-club-tabs')) return;
+    var root=cover.parentElement, bar=document.createElement('nav'); bar.className='os-club-tabs';
+    TABS.forEach(function(t,i){ var sec=root.querySelector(t[1]); if(!sec) return; var b=document.createElement('button'); b.textContent=t[0]; if(i===0) b.className='on';
+      b.onclick=function(){ sec.scrollIntoView({behavior:'smooth',block:'start'}); [].forEach.call(bar.children,function(x){x.classList.toggle('on',x===b)}) }; bar.appendChild(b) });
+    cover.parentNode.insertBefore(bar,cover.nextSibling);
+  }
+  new MutationObserver(build).observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
 </body>
