@@ -157,7 +157,7 @@
     inbox:async function(){await tab('HOME'); var w=frame.contentWindow; if(w.onsideInbox) w.onsideInbox()},
     goal:async function(){await tab('HOME'); var w=frame.contentWindow; if(w.onsideGoal) w.onsideGoal()},
     cookies:async function(){var w=frame.contentWindow; if(w.onsideCookieSettings) w.onsideCookieSettings()},
-    notifs:async function(){await tab('HOME'); var w=frame.contentWindow; if(w.onsideAskNotifs) w.onsideAskNotifs()},
+    notifs:async function(){await tab('HOME'); var w=frame.contentWindow; if(w.onsidePush) w.onsidePush()},
     profile:async function(){await tab('HOME'); var d=doc(); var m=d&&d.querySelector('.me-button'); if(m){m.click()}}
   };
   function toTop(){try{var d=doc(); d.scrollingElement.scrollTop=0; frame.contentWindow.scrollTo(0,0); d.querySelectorAll('*').forEach(function(el){if(el.scrollTop>0&&el.scrollHeight>el.clientHeight+50)el.scrollTop=0})}catch(e){}}

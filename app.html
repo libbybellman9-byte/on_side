@@ -339,44 +339,47 @@ Jess: I’m joining next time!`),children:[`Comments `,i+2]}),(0,x.jsx)(`button`
     var saved={}; try{saved=JSON.parse(get(KEY)||'{}')}catch(e){}
     var box=el('<div class="os-cookie" role="dialog" aria-label="Cookies"></div>');
     function main(){
-      box.innerHTML='<h3>We use cookies</h3><p>Onside uses essential cookies to keep you logged in. With your OK we also use cookies to see which features you use and to suggest watch parties near you.</p><div class="os-row"><button class="os-btn os-sec" data-a="reject">Reject optional</button><button class="os-btn os-pri" data-a="accept">Accept all</button></div><button class="os-link" data-a="manage">Manage cookie settings</button>';
+      box.innerHTML='<div class="os-grab"></div><h3>We value your privacy</h3><p>We use cookies to keep you logged in and to improve Onside. You can choose which optional cookies to allow.</p><div class="os-row"><button class="os-btn os-sec" data-a="reject">Reject all</button><button class="os-btn os-pri" data-a="accept">Accept all</button></div><button class="os-link" data-a="manage">Manage preferences</button>';
     }
     function prefs(){
-      box.innerHTML='<h3>Cookie settings</h3>'+
+      box.innerHTML='<div class="os-grab"></div><h3>Cookie preferences</h3>'+
       '<label class="os-tog"><span><b>Essential</b><small>Keep you logged in and your tickets safe. Always on.</small></span><input type="checkbox" checked disabled></label>'+
       '<label class="os-tog"><span><b>Analytics</b><small>Help us see which features are used, so we can improve the app.</small></span><input type="checkbox" id="os-an"'+(saved.analytics?' checked':'')+'></label>'+
       '<label class="os-tog"><span><b>Personalisation</b><small>Suggest watch parties, clubs and lessons for you.</small></span><input type="checkbox" id="os-pe"'+(saved.personal?' checked':'')+'></label>'+
-      '<div class="os-row" style="margin-top:12px"><button class="os-btn os-pri" data-a="save">Save settings</button></div>';
+      '<div class="os-row" style="margin-top:12px"><button class="os-btn os-pri" data-a="save">Save preferences</button></div>';
     }
     manage?prefs():main();
     box.addEventListener('click',function(e){var a=e.target.getAttribute&&e.target.getAttribute('data-a'); if(!a) return;
       if(a==='manage'){prefs();return}
       var v=a==='accept'?{analytics:1,personal:1}:a==='reject'?{analytics:0,personal:0}:{analytics:+box.querySelector('#os-an').checked,personal:+box.querySelector('#os-pe').checked};
-      set(KEY,JSON.stringify(v)); box.remove(); cookieOpen=false; toast(a==='save'?'Cookie settings saved':'Thanks, your choice is saved');
+      set(KEY,JSON.stringify(v)); if(box._dim) box._dim.remove(); box.remove(); cookieOpen=false; toast(a==='save'?'Cookie settings saved':'Thanks, your choice is saved');
     });
+    var dim=document.createElement('div'); dim.className='os-cdim'; document.body.appendChild(dim); box._dim=dim;
     document.body.appendChild(box);
   }
   function toast(t){var x=el('<div class="os-push" style="top:auto;bottom:96px;left:50%;right:auto;transform:translateX(-50%);border-radius:4px;background:#111522;color:#fff;padding:10px 14px;font:600 13px Inter,system-ui,sans-serif;animation:none">'+t+'</div>');document.body.appendChild(x);setTimeout(function(){x.remove()},2200)}
   function badge(){var i=document.querySelector('.welcome2-logo img,.logo img,header img');return i?i.src:''}
-  function push(title,msg,go){
-    var x=el('<div class="os-push" role="status"><img alt="" src="'+badge()+'"><div style="flex:1;min-width:0"><div class="t"><span>Onside</span><span>now</span></div><b></b><p></p></div><button class="os-x" aria-label="Dismiss">\u00d7</button></div>');
+  function push(title,msg){
+    [].forEach.call(document.querySelectorAll('.os-push'),function(n){n.remove()});
+    var x=el('<div class="os-push os-ios" role="status"><img alt="" src="'+badge()+'"><div class="c"><div class="t"><span>ONSIDE</span><span>now</span></div><b></b><p></p></div></div>');
     x.querySelector('b').textContent=title; x.querySelector('p').textContent=msg;
-    var sy=null;x.addEventListener('touchstart',function(e){sy=e.touches[0].clientY});x.addEventListener('touchmove',function(e){if(sy!==null&&sy-e.touches[0].clientY>25){x.remove();sy=null}});x.querySelector('.os-x').onclick=function(e){e.stopPropagation();x.remove()};
-    x.onclick=function(){x.remove(); if(go){var b=[].slice.call(document.querySelectorAll('.bottom-nav button')).find(function(b){return b.innerText.trim().toUpperCase()===go}); if(b) b.click()}};
-    document.body.appendChild(x); setTimeout(function(){x.remove()},4500);
+    var sy=null; x.addEventListener('touchstart',function(e){sy=e.touches[0].clientY}); x.addEventListener('touchmove',function(e){if(sy!==null&&sy-e.touches[0].clientY>20){hide();sy=null}});
+    function hide(){x.classList.add('out'); setTimeout(function(){x.remove()},350)}
+    x.onclick=hide; document.body.appendChild(x); setTimeout(hide,5000);
   }
+  window.onsidePush=function(){push('Watch party tomorrow \u26bd','Manchester Derby, 14:00 at the Northern Quarter. See you there!')};
   function askNotifs(){
     var d=el('<div class="os-dim"><div class="os-alert" role="alertdialog"><div><b>\u201cOnside\u201d Would Like to Send You Notifications</b><p>Get goal alerts for your team, watch party reminders and messages from your group chats.</p></div><nav><button data-n="no">Don\u2019t Allow</button><button data-n="yes">Allow</button></nav></div></div>');
     d.addEventListener('click',function(e){var n=e.target.getAttribute&&e.target.getAttribute('data-n'); if(!n) return; set(NKEY,n); d.remove();
-      if(n==='yes'){ setTimeout(function(){push('Watch party tomorrow \u26bd','Manchester Derby, 14:00 in the Northern Quarter. Tap to see your ticket.','EVENTS')},2500);
-        setTimeout(function(){push('GOAL! Man City 1\u20130 Arsenal','Shaw scores in the 23rd minute. Tap for the live score.','HOME')},11000);}
+
     });
     document.body.appendChild(d);
   }
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.welcome2-primary'); if(t) window.__osSignup=true; var l=e.target.closest&&e.target.closest('.welcome2-secondary'); if(l) window.__osSignup=false},true);
   window.onsideCookieSettings=function(){cookieBanner(false)};window.onsideAskNotifs=askNotifs;
   var asked=false, rowAdded=false;
   function tick(){
-    if(!asked && document.querySelector('.bottom-nav') && !get(NKEY) && !cookieOpen){asked=true; setTimeout(askNotifs,1200)}
+    if(!asked && document.querySelector('.bottom-nav') && !get(NKEY) && !cookieOpen && window.__osSignup){asked=true; setTimeout(askNotifs,1200)}
     var priv=[].slice.call(document.querySelectorAll('button')).find(function(b){return /^Privacy and safety/.test(b.innerText.trim())});
     if(priv && !priv.parentElement.querySelector('.os-cookie-row')){
       var c=priv.cloneNode(true); c.classList.add('os-cookie-row');
@@ -656,5 +659,23 @@ main.welcome2 button.welcome2-secondary{background:rgba(255,255,255,.14)!importa
 <script>new MutationObserver(function(){document.querySelectorAll('.match-card .match-middle strong:not(.os-time)').forEach(function(e){if(/[A-Z]{3}/.test(e.textContent)) e.classList.add('os-time')})}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});</script>
 
 <style>.os-club-tabs{display:none!important}</style>
+
+<style>
+.os-cdim{position:fixed;inset:0;z-index:8990;background:rgba(17,21,34,.35);animation:osFade .25s ease}
+.os-cookie{border-top:0!important;border-radius:20px 20px 0 0!important;padding-top:10px!important}
+.os-cookie .os-grab{width:40px;height:5px;border-radius:3px;background:#D5D8E2;margin:0 auto 14px}
+.os-cookie .os-btn{border-radius:12px!important}
+.os-cookie .os-link{display:block;margin:14px auto 0;text-decoration:none;font-weight:700}
+.os-cookie .os-row .os-sec{border:1.5px solid #2342C8!important;color:#2342C8!important}
+.os-push.os-ios{top:calc(8px + env(safe-area-inset-top,0px))!important;left:8px!important;right:8px!important;border-radius:22px!important;padding:12px 14px!important;gap:11px!important;align-items:center!important;
+  background:rgba(246,246,248,.78)!important;-webkit-backdrop-filter:saturate(180%) blur(28px)!important;backdrop-filter:saturate(180%) blur(28px)!important;box-shadow:0 8px 28px rgba(0,0,0,.18)!important;
+  font-family:-apple-system,"SF Pro Text",system-ui,Inter,sans-serif!important;color:#000!important;transition:transform .35s ease,opacity .35s ease}
+.os-push.os-ios.out{transform:translateY(-130%);opacity:0}
+.os-push.os-ios img{width:38px!important;height:38px!important;border-radius:9px!important}
+.os-push.os-ios .c{flex:1;min-width:0}
+.os-push.os-ios .t{display:flex;justify-content:space-between;font-size:13px!important;color:rgba(60,60,67,.6)!important;text-transform:uppercase;letter-spacing:.01em;margin-bottom:1px}
+.os-push.os-ios b{display:block;font-size:15px!important;font-weight:600!important;line-height:1.25}
+.os-push.os-ios p{margin:0!important;font-size:15px!important;line-height:1.3!important;color:#000!important;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+</style>
 </body>
 </html>
