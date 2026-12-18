@@ -359,10 +359,11 @@ Jess: I’m joining next time!`),children:[`Comments `,i+2]}),(0,x.jsx)(`button`
   function toast(t){var x=el('<div class="os-push" style="top:auto;bottom:96px;left:50%;right:auto;transform:translateX(-50%);border-radius:4px;background:#111522;color:#fff;padding:10px 14px;font:600 13px Inter,system-ui,sans-serif;animation:none">'+t+'</div>');document.body.appendChild(x);setTimeout(function(){x.remove()},2200)}
   function badge(){var i=document.querySelector('.welcome2-logo img,.logo img,header img');return i?i.src:''}
   function push(title,msg,go){
-    var x=el('<div class="os-push" role="status"><img alt="" src="'+badge()+'"><div style="flex:1;min-width:0"><div class="t"><span>Onside</span><span>now</span></div><b></b><p></p></div></div>');
+    var x=el('<div class="os-push" role="status"><img alt="" src="'+badge()+'"><div style="flex:1;min-width:0"><div class="t"><span>Onside</span><span>now</span></div><b></b><p></p></div><button class="os-x" aria-label="Dismiss">\u00d7</button></div>');
     x.querySelector('b').textContent=title; x.querySelector('p').textContent=msg;
+    var sy=null;x.addEventListener('touchstart',function(e){sy=e.touches[0].clientY});x.addEventListener('touchmove',function(e){if(sy!==null&&sy-e.touches[0].clientY>25){x.remove();sy=null}});x.querySelector('.os-x').onclick=function(e){e.stopPropagation();x.remove()};
     x.onclick=function(){x.remove(); if(go){var b=[].slice.call(document.querySelectorAll('.bottom-nav button')).find(function(b){return b.innerText.trim().toUpperCase()===go}); if(b) b.click()}};
-    document.body.appendChild(x); setTimeout(function(){x.remove()},6000);
+    document.body.appendChild(x); setTimeout(function(){x.remove()},4500);
   }
   function askNotifs(){
     var d=el('<div class="os-dim"><div class="os-alert" role="alertdialog"><div><b>\u201cOnside\u201d Would Like to Send You Notifications</b><p>Get goal alerts for your team, watch party reminders and messages from your group chats.</p></div><nav><button data-n="no">Don\u2019t Allow</button><button data-n="yes">Allow</button></nav></div></div>');
@@ -449,6 +450,98 @@ button:active{transform:scale(.97)}
     if(nav && /COMMUNITY/i.test(nav.innerText)) document.documentElement.classList.remove('os-chat-unread');
   },true);
   window.onsideInbox=inbox;
+})();
+</script>
+
+<style>
+.os-x{flex:none;width:28px;height:28px;margin:-4px -4px 0 0;border:0;border-radius:50%;background:rgba(17,21,34,.08);color:#111522;font:400 18px/28px -apple-system,system-ui,sans-serif;cursor:pointer;padding:0}
+.match-live{position:relative;overflow:hidden}
+.match-live.os-goal{animation:osFlash .5s ease 3}
+@keyframes osFlash{50%{box-shadow:0 0 0 4px #FF7AB6;background:#FFE3F0}}
+.os-goal-pop{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:#2342C8;color:#fff;font:900 italic 44px/1 Archivo,Inter,system-ui,sans-serif;font-stretch:125%;letter-spacing:-.01em;animation:osGoal 2.6s ease forwards;pointer-events:none;text-align:center}
+.os-goal-pop small{display:block;font:700 13px Inter,system-ui,sans-serif;font-style:normal;letter-spacing:.08em;margin-top:6px;color:#FF7AB6}
+@keyframes osGoal{0%{transform:scale(.6);opacity:0}12%{transform:scale(1.06);opacity:1}20%{transform:scale(1)}85%{opacity:1}100%{opacity:0}}
+.os-quiz-card{display:flex;gap:14px;align-items:center;background:#2342C8;color:#fff;padding:16px;margin:20px 0 4px;cursor:pointer;text-align:left;width:100%;border:0;border-radius:4px;font-family:Inter,system-ui,sans-serif}
+.os-quiz-card .q{width:52px;height:52px;flex:none;display:grid;place-items:center;background:#FF7AB6;color:#111522;font:900 26px Inter,system-ui,sans-serif}
+.os-quiz-card b{display:block;font-size:17px;font-weight:800}.os-quiz-card span span{display:block;font-size:13px;opacity:.85;margin-top:2px}
+.os-quiz-card em{margin-left:auto;font-style:normal;background:#fff;color:#2342C8;font-weight:800;font-size:13px;padding:8px 12px;white-space:nowrap}
+.os-quiz{position:fixed;inset:0;z-index:9300;background:#F4F5F9;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif;color:#111522;animation:osUp .3s ease}
+.os-quiz header{display:flex;align-items:center;justify-content:space-between;padding:calc(54px + env(safe-area-inset-top,0px)) 18px 12px;background:#fff;border-bottom:1px solid #E4E6EE}
+.os-quiz header b{font-size:16px;font-weight:800}.os-quiz header button{border:0;background:none;font-size:15px;font-weight:600;color:#2342C8;cursor:pointer}
+.os-quiz .prog{height:4px;background:#E4E6EE}.os-quiz .prog i{display:block;height:100%;background:#FF7AB6;transition:width .3s}
+.os-quiz main{flex:1;overflow:auto;padding:24px 18px}
+.os-quiz small.k{font:700 12px Inter,system-ui,sans-serif;letter-spacing:.08em;color:#2342C8;text-transform:uppercase}
+.os-quiz h2{font:800 24px/1.2 Inter,system-ui,sans-serif;margin:8px 0 20px}
+.os-quiz .opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid #E4E6EE;border-radius:4px;padding:15px 16px;margin-bottom:10px;font:600 15px Inter,system-ui,sans-serif;color:#111522;cursor:pointer}
+.os-quiz .opt.right{border-color:#1F9D57;background:#E6F6EC}.os-quiz .opt.wrong{border-color:#E5263A;background:#FDE8EA}
+.os-quiz .why{font-size:14px;line-height:1.45;color:#4a5068;margin:6px 0 16px}
+.os-quiz .go{width:100%;min-height:50px;border:0;border-radius:4px;background:#2342C8;color:#fff;font:800 15px Inter,system-ui,sans-serif;cursor:pointer}
+.os-quiz .score{text-align:center;padding-top:20px}.os-quiz .score big{display:block;font:900 64px/1 Inter,system-ui,sans-serif;color:#2342C8;margin:10px 0}
+.os-quiz .go.alt{background:#fff;color:#111522;border:1.5px solid #111522;margin-top:10px}
+</style>
+<script>
+(function(){
+  // goal alert on the live score card
+  var scored=false;
+  function goal(force){
+    var c=document.querySelector('.match-live'); if(!c) return false;
+    if(scored&&!force) return true; scored=true;
+    var home=(c.querySelector('.match-club b')||{}).textContent||'Goal';
+    var st=c.querySelector('.match-middle strong'); var ls=c.querySelector('.live-status');
+    c.classList.remove('os-goal'); void c.offsetWidth; c.classList.add('os-goal');
+    var pop=document.createElement('div'); pop.className='os-goal-pop'; pop.innerHTML='<span>GOAL!<small></small></span>'; pop.querySelector('small').textContent=home.toUpperCase()+' SCORE';
+    c.appendChild(pop);
+    var bump=!c.getAttribute('data-os-bumped'); c.setAttribute('data-os-bumped','1');
+    setTimeout(function(){ if(bump&&st){var m=st.textContent.match(/(\d+)\D+(\d+)/); if(m) st.textContent=(+m[1]+1)+'\u2013'+m[2]} if(bump&&ls&&ls.lastChild) ls.lastChild.nodeValue=' Live \u00b7 71\'' },500);
+    setTimeout(function(){pop.remove();c.classList.remove('os-goal')},2700);
+    return true;
+  }
+  window.onsideGoal=function(){ var c=document.querySelector('.match-live'); if(c){c.scrollIntoView({block:'center'}); setTimeout(function(){goal(true)},400)} };
+  // quiz of the week
+  var Q=[
+    ['How many players does each team have on the pitch?',['9','10','11','12'],2,'Eleven each, including the goalkeeper.'],
+    ['How long is a normal football match?',['60 minutes','80 minutes','90 minutes','120 minutes'],2,'Two halves of 45 minutes, plus stoppage time.'],
+    ['What does VAR stand for?',['Video Assistant Referee','Very Accurate Replay','Visual Action Review','Video Area Rules'],0,'VAR checks big moments like goals, penalties and red cards.'],
+    ['Who won the Women\u2019s Euro 2025?',['Spain','Germany','France','England'],3,'The Lionesses beat Spain on penalties in the final.'],
+    ['A player gets two yellow cards in one game. What happens?',['Nothing','They\u2019re sent off','A free kick','A penalty'],1,'Two yellows make a red, so they\u2019re sent off.']];
+  function quiz(){
+    var i=0,score=0,box=document.createElement('div'); box.className='os-quiz'; box.setAttribute('role','dialog');
+    function close(){box.remove()}
+    function frame(inner,pct){return '<header><button data-q="close">Close</button><b>Quiz of the week</b><span style="width:42px"></span></header><div class="prog"><i style="width:'+pct+'%"></i></div><main>'+inner+'</main>'}
+    function show(){
+      if(i>=Q.length){ box.innerHTML=frame('<div class="score"><small class="k">Your score</small><big>'+score+'/'+Q.length+'</big><h2>'+(score===5?'Perfect! You\u2019re a natural.':score>=3?'Nice! You know your stuff.':'Good start. The lessons will help.')+'</h2><button class="go" data-q="share">Share my score</button><button class="go alt" data-q="close">Done</button><p class="why" id="osShared"></p></div>',100); return }
+      var q=Q[i];
+      box.innerHTML=frame('<small class="k">Question '+(i+1)+' of '+Q.length+'</small><h2></h2>'+q[1].map(function(o,j){return '<button class="opt" data-o="'+j+'"></button>'}).join('')+'<p class="why" hidden></p><button class="go" data-q="next" hidden>'+(i===Q.length-1?'See my score':'Next question')+'</button>',i/Q.length*100);
+      box.querySelector('h2').textContent=q[0];
+      [].forEach.call(box.querySelectorAll('.opt'),function(b,j){b.textContent=q[1][j]});
+    }
+    box.addEventListener('click',function(e){
+      var t=e.target, a=t.getAttribute('data-q'), o=t.getAttribute('data-o');
+      if(a==='close'){close();return}
+      if(a==='next'){i++;show();return}
+      if(a==='share'){var txt='I got '+score+'/'+Q.length+' on the Onside quiz of the week. Can you beat me?'; var p=box.querySelector('#osShared');
+        try{navigator.clipboard.writeText(txt).then(function(){p.textContent='Copied! Paste it to your friends.'},function(){p.textContent=txt})}catch(err){p.textContent=txt} return}
+      if(o!==null && !box.querySelector('.opt.right')){
+        var q=Q[i], right=+o===q[2]; if(right) score++;
+        [].forEach.call(box.querySelectorAll('.opt'),function(b,j){ if(j===q[2]) b.classList.add('right'); else if(j===+o) b.classList.add('wrong') });
+        var w=box.querySelector('.why'); w.textContent=(right?'Correct! ':'Not quite. ')+q[3]; w.hidden=false; box.querySelector('[data-q=next]').hidden=false;
+      }
+    });
+    show(); document.body.appendChild(box);
+  }
+  window.onsideQuiz=quiz;
+  function tick(){
+    var row=document.querySelector('.learn-hero') && document.querySelector('.story-card') && document.querySelector('.story-card').parentElement;
+    if(row && !row.parentElement.querySelector('.os-quiz-card')){
+      var c=document.createElement('button'); c.className='os-quiz-card';
+      c.innerHTML='<span class="q">?</span><span><b>Quiz of the week</b><span>5 quick questions. Can you get 5/5?</span></span><em>Play</em>';
+      c.onclick=quiz; row.parentElement.insertBefore(c,row.nextSibling);
+    }
+    if(!scored && document.querySelector('.match-live') && !tick.t){ tick.t=setTimeout(function(){tick.t=null; var c=document.querySelector('.match-live'); if(c){var r=c.getBoundingClientRect(); if(r.top<innerHeight&&r.bottom>0) goal(false)}},2500) }
+  }
+  new MutationObserver(tick).observe(document.documentElement,{childList:true,subtree:true});
+  addEventListener('scroll',tick,{passive:true});
+  addEventListener('keydown',function(e){ if(e.key==='Escape'){ [].forEach.call(document.querySelectorAll('.os-push,.os-sheet,.os-sheet-dim,.os-quiz'),function(n){n.remove()}) } });
 })();
 </script>
 </body>
