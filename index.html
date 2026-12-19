@@ -50,6 +50,10 @@
   .qa.peach .ic{background:rgba(255,255,255,.5);color:var(--ink)}
   .qa.active{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
   .wide{grid-column:1/-1}
+  .pa{display:grid;gap:8px}
+  .pa-btn{align-items:flex-start!important}
+  .pa-btn b{display:block;font-weight:600}
+  .pa-btn small{display:block;margin-top:3px;font-size:12.5px;line-height:1.4;color:var(--muted)}
   .foot{margin-top:24px;font-size:12.5px;color:var(--muted);line-height:1.5}
   svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   @media (max-width:860px){
@@ -102,12 +106,17 @@
       <button class="qa" data-go="offside"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Learn offside</button>
       <button class="qa" data-go="club"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg></span>Man City page</button>
       <button class="qa" data-go="chat"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2 1-4 4-4s2 1 2 4"/></svg></span>Kickabout chat</button>
-      <button class="qa" data-go="cookies"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1"/><circle cx="14" cy="14" r="1"/><circle cx="15" cy="8" r="1"/></svg></span>Cookie banner</button>
-      <button class="qa" data-go="notifs"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span>Notifications</button>
       <button class="qa" data-go="splash"><span class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><circle cx="12" cy="11" r="3"/></svg></span>Splash screen</button>
       <button class="qa" data-go="inbox"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 13h5l1 2h4l1-2h5"/></svg></span>Inbox</button>
       <button class="qa" data-go="goal"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z"/><path d="M3 10h4v4H3M21 10h-4v4h4"/></svg></span>Goal alert</button>
-      <button class="qa wide" data-go="profile"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span>My profile</button>
+      <button class="qa" data-go="profile"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span>My profile</button>
+    </div>
+
+    <h2>Privacy and alerts</h2>
+    <div class="pa">
+      <button class="qa pa-btn" data-go="cookies"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1"/><circle cx="14" cy="14" r="1"/><circle cx="15" cy="8" r="1"/></svg></span><span><b>Cookie banner</b><small>UK GDPR and PECR: optional cookies stay off until the user chooses, and Reject is as easy as Accept.</small></span></button>
+      <button class="qa pa-btn" data-go="allow"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><span><b>Allow notifications</b><small>Asked once, straight after sign-up, so users stay in control.</small></span></button>
+      <button class="qa pa-btn" data-go="notifs"><span class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M9 6h6"/></svg></span><span><b>Show a notification</b><small>Watch party reminders bring people back to events, which is how Onside makes money.</small></span></button>
     </div>
 
     <p class="foot">Made for Manchester first, with watch parties across the UK.</p>
@@ -156,8 +165,10 @@
     splash:async function(){await reload(); await signIn(); await tab('HOME')},
     inbox:async function(){await tab('HOME'); var w=frame.contentWindow; if(w.onsideInbox) w.onsideInbox()},
     goal:async function(){await tab('HOME'); var w=frame.contentWindow; if(w.onsideGoal) w.onsideGoal()},
-    cookies:async function(){var w=frame.contentWindow; if(w.onsideCookieSettings) w.onsideCookieSettings()},
-    notifs:async function(){await tab('HOME'); var w=frame.contentWindow; if(w.onsidePush) w.onsidePush()},
+    _clear:function(){var d=doc(); if(d) [].forEach.call(d.querySelectorAll('.os-cookie,.os-cdim,.os-dim,.os-push'),function(n){n.remove()})},
+    allow:async function(){actions._clear();await tab('HOME'); var w=frame.contentWindow; if(w.onsideAskNotifs) w.onsideAskNotifs()},
+    cookies:async function(){actions._clear();var w=frame.contentWindow; if(w.onsideCookieSettings) w.onsideCookieSettings()},
+    notifs:async function(){actions._clear(); await tab('HOME'); var w=frame.contentWindow; if(w.onsidePush) w.onsidePush()},
     profile:async function(){await tab('HOME'); var d=doc(); var m=d&&d.querySelector('.me-button'); if(m){m.click()}}
   };
   function toTop(){try{var d=doc(); d.scrollingElement.scrollTop=0; frame.contentWindow.scrollTo(0,0); d.querySelectorAll('*').forEach(function(el){if(el.scrollTop>0&&el.scrollHeight>el.clientHeight+50)el.scrollTop=0})}catch(e){}}
@@ -168,7 +179,7 @@
       document.querySelectorAll('.qa.active').forEach(function(a){a.classList.remove('active')});
       btn.classList.add('active');
       var go=btn.getAttribute('data-go');
-      try{ if(go.indexOf('tab:')===0) await tab(go.slice(4)); else await actions[go](); if(['chat','cookies','notifs','inbox','quiz','goal'].indexOf(go)<0){await sleep(150); toTop()} }catch(e){console.warn(e)}
+      try{ if(go.indexOf('tab:')===0) await tab(go.slice(4)); else await actions[go](); if(['chat','cookies','notifs','inbox','quiz','goal','allow'].indexOf(go)<0){await sleep(150); toTop()} }catch(e){console.warn(e)}
       busy=false;
     });
   });
